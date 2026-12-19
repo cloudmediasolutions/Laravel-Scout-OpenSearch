@@ -40,6 +40,19 @@ Basic authentication:
 
 ```
 
+The `hosts` configuration uses the `ClientBuilder` of opensearch-php, which is deprecated since opensearch-php 2.4. Configure a `base_uri` instead to use its PSR-18 client (Guzzle); the other options are passed to Guzzle, and `auth_aws` signs requests for Amazon OpenSearch Service:
+```php
+
+    'client' => [
+        'base_uri' => env('OPENSEARCH_HOST'),
+        'auth_aws' => [
+            'region' => env('AWS_DEFAULT_REGION'),
+            'service' => 'es',
+        ],
+    ],
+
+```
+
 ## Usage
 
 Before you can use custom index settings and mappings, you have to publish the config to your application:

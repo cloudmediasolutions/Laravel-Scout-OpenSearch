@@ -11,7 +11,7 @@
     "require": {
         "php": "^8.0",
         "laravel/scout": "^8.0|^9.0|^10.0|^11.0",
-        "opensearch-project/opensearch-php": "^2.0",
+        "opensearch-project/opensearch-php": "^2.4",
         "illuminate/support": "^9.0|^10.0|^11.0|^12.0|^13.0",
         "shyim/opensearch-php-dsl": "^1.0"
     },
