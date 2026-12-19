@@ -10,6 +10,7 @@ use Laravel\Scout\Builder;
 use Laravel\Scout\EngineManager;
 use OpenSearch\Client;
 use OpenSearch\ClientBuilder;
+use OpenSearch\GuzzleClientFactory;
 use OpenSearchDSL\Sort\FieldSort;
 
 class OpenSearchServiceProvider extends ServiceProvider
@@ -32,10 +33,15 @@ class OpenSearchServiceProvider extends ServiceProvider
         });
 
         $this->app->singleton(Client::class, function () {
-            return ClientBuilder::fromConfig(config('opensearch.client'));
+            $config = config('opensearch.client');
+
+            // A base_uri selects the PSR-18 client of opensearch-php 2.4; hosts the deprecated ClientBuilder.
+            return isset($config['base_uri'])
+                ? (new GuzzleClientFactory())->create($config)
+                : ClientBuilder::fromConfig($config);
         });
 
-        Builder::macro('cursorPaginate', function (int $perPage = null, string $cursorName = 'cursor', $cursor = null): CursorPaginator {
+        Builder::macro('cursorPaginate', function (?int $perPage = null, string $cursorName = 'cursor', $cursor = null): CursorPaginator {
             /**
              * @var Builder $this
              */
